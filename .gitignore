@@ -1,0 +1,12 @@
+# OS cruft
+.DS_Store
+
+# Generated review drafts + exports (regenerate anytime from entries/ + sources/)
+reviews/
+*.docx
+
+# Your journal IS the source of truth — tracking entries/ and sources/ (in a PRIVATE repo)
+# is the intended workflow. If you keep THIS clone PUBLIC, uncomment the lines below to keep
+# your real entries and seed material out of git:
+# entries/
+# sources/
