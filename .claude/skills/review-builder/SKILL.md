@@ -39,10 +39,8 @@ or reuse anywhere.
 5. **Write** the draft to `reviews/<track>-<timeframe>-draft.md` (create `reviews/` if needed; it
    is gitignored). Show it to the user.
 
-6. **Export (only if asked).** Markdown is the deliverable — paste into Google Docs or the HR
-   tool. If a Word file is explicitly requested, also write a sibling `.html` and tell the user to
-   run `textutil -convert docx reviews/<file>.html` (built into macOS, nothing to install). Do
-   not use pandoc.
+6. **Deliver.** Markdown is the deliverable — the user pastes it straight into Google Docs, Notion,
+   or the HR tool. No conversion step or extra tooling.
 
 ## Notes
 - Two tracks, same evidence: `company` for your employer's format, `generic` so the material

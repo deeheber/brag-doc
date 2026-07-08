@@ -1,9 +1,8 @@
 # OS cruft
 .DS_Store
 
-# Generated review drafts + exports (regenerate anytime from entries/ + sources/)
+# Generated review drafts (regenerate anytime from entries/ + sources/)
 reviews/
-*.docx
 
 # Your journal IS the source of truth — tracking entries/ and sources/ (in a PRIVATE repo)
 # is the intended workflow. If you keep THIS clone PUBLIC, uncomment the lines below to keep

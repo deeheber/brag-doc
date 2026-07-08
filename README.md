@@ -17,9 +17,8 @@ first draft. You end up with a durable, queryable record of your impact instead 
 year.
 
 ## Requirements
-- [Claude Code](https://claude.com/claude-code) — both workflows are Claude Code skills.
-- macOS is needed only for the optional one-command Word export (`textutil`); the Markdown output
-  works everywhere.
+- [Claude Code](https://claude.com/claude-code) — both workflows are Claude Code skills. That's the
+  only dependency; the output is plain Markdown you can paste anywhere.
 
 ## How it works
 
@@ -37,11 +36,9 @@ backfill a past day with `/daily-eval 2026-07-01`. See
 /review-builder company last-quarter   # your employer's format (see step 3)
 /review-builder generic last-quarter    # portable, works anywhere
 ```
-Drafts land in `reviews/` (gitignored). The Markdown is the deliverable — paste it into Google Docs
-or your HR tool. Need a Word file? The skill can emit an `.html`; run
-`textutil -convert docx <file>.html` (built into macOS, nothing to install). The draft is grounded
-in your entries — always read it over before submitting; it's advocacy material about you, and only
-as complete as what you've logged.
+Drafts land in `reviews/` (gitignored). The Markdown is the deliverable — paste it straight into
+Google Docs, Notion, or your HR tool. The draft is grounded in your entries — always read it over
+before submitting; it's advocacy material about you, and only as complete as what you've logged.
 
 **3. Point the `company` track at your employer — once.** The `company` track mirrors your
 employer's real review form. This repo ships a **fictional example** at
