@@ -33,9 +33,9 @@ queryable evidence for future promotion cases and reviews. Keep it fast and conv
 
 4. **Write it up.** Put concise bullets under the matching sections (Shipped / Impact /
    Recognition / Scope / Influence / Challenges). Add `tags` from what came up (e.g. `shipped`,
-   `cross-team`, `recognition`, `mentorship`, `blocked`, `infra`, `monitoring`). Fill Challenges
-   only when there was one; otherwise leave it empty. When appending to an existing entry, add
-   bullets under the right sections without duplicating or removing what's already there.
+   `cross-team`, `recognition`, `mentorship`, `blocked`, `infra`, `monitoring`). When appending
+   to an existing entry, add bullets under the right sections without duplicating or removing
+   what's already there.
 
 5. **Confirm** the file path written and show the user the entry.
 

@@ -37,12 +37,7 @@ or reuse anywhere.
      what to log going forward.
 
 5. **Write** the draft to `reviews/<track>-<timeframe>-draft.md` (create `reviews/` if needed; it
-   is gitignored). Show it to the user.
-
-6. **Deliver.** Markdown is the deliverable — the user pastes it straight into Google Docs, Notion,
-   or the HR tool. No conversion step or extra tooling.
+   is gitignored). Show it to the user. The Markdown file is the deliverable, with no conversion step.
 
 ## Notes
-- Two tracks, same evidence: `company` for your employer's format, `generic` so the material
-  survives a job change.
 - Keep the user's voice. This is advocacy, not fiction.

@@ -39,8 +39,4 @@ What you got meaningfully better at, plus where you want to grow or take on more
 
 ## Synthesis notes
 Not part of the form — just a reminder when drafting:
-- Skim `sources/` for recurring themes and any manager feedback, and carry the strongest ones forward
-  so the review reads as one narrative rather than a list of disconnected wins.
-- Pull recognition and feedback in verbatim and attributed.
-- Quantify wherever the entries give numbers (latency, time saved, incidents avoided, people unblocked).
 - Map each item to the tier language above so the self-rating is clearly supported by the evidence.
