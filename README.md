@@ -48,6 +48,14 @@ the template in `sources/`." Claude reads the PDF directly and rewrites the form
 > The past review in `sources/` is a fictional sample (a company called "Globex" and made-up
 > people). `entries/` starts empty. Delete the sample before you add your own material.
 
+## Make it yours
+This is written for engineers, but it's plain Markdown, so change whatever doesn't fit your role.
+- **Daily questions and tags:** `.claude/skills/daily-eval/SKILL.md`
+- **Entry sections:** `.claude/skills/daily-eval/assets/template.md`, plus the section names in
+  `daily-eval`'s `SKILL.md`
+- **Portable review dimensions:** `.claude/skills/review-builder/references/generic-rubric.md`
+- **Your company's review form:** `.claude/skills/review-builder/references/example-format.md`
+
 ## Keep the habit
 Set a Slack reminder:
 ```
