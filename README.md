@@ -35,6 +35,8 @@ Drafts go to `reviews/` (gitignored). Paste the Markdown straight into Google Do
 HR tool. Read the draft over before submitting. It's advocacy material about you, and only as
 complete as what you've logged.
 
+In Claude Code, if drafts come out wordier than you'd like, try Sonnet (`/model sonnet`).
+
 **3. Point the `company` track at your employer (once).** The `company` track mirrors your
 employer's real review form. This repo ships a fictional example at
 `.agents/skills/review-builder/references/example-format.md`. Swap in your company's actual

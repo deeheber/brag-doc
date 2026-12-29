@@ -14,7 +14,6 @@ Used to build promotion cases and annual-review material.
 Edit shared skills in `.agents/skills/`. For each new skill, add a matching symlink in
 `.claude/skills/` so Claude Code can find it.
 
-
 ## Naming conventions
 - Name each review cycle's files by the **year being reviewed**, not the year it was conducted.
   Example: a 2025 annual review (done in early 2026) is `sources/2025-annual-review.md` and, if you
