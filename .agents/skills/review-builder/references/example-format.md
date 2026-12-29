@@ -3,7 +3,7 @@
 **This is a fictional, made-up format** — invented for the public template to show how to mirror a
 specific employer's review form. It does **not** reflect any real company's questions. Replace the
 whole thing with your own company's real prompts (see step 3 under "How it works" in the README:
-if HR gives you a template, drop it in `sources/` and ask Claude to rewrite this file
+if HR gives you a template, drop it in `sources/` and ask your agent to rewrite this file
 from it).
 
 The made-up company here, "Globex," runs a short self-review: a one-line headline, a self-rating on

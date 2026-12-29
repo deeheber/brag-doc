@@ -1,6 +1,6 @@
 ---
 name: review-builder
-description: This skill should be used when the user wants to turn their logged entries into review or promotion material. Triggers include "build my promotion doc", "draft my annual review", "make my brag doc", "prep my self-review", "summarize my accomplishments", or running /review-builder. Produces either a draft in your employer's format (an example is provided) or a portable generic draft from entries/ and sources/.
+description: This skill should be used when the user wants to turn their logged entries into review or promotion material. Triggers include "build my promotion doc", "draft my annual review", "make my brag doc", "prep my self-review", "summarize my accomplishments". Produces either a draft in your employer's format (an example is provided) or a portable generic draft from entries/ and sources/.
 argument-hint: "[company|generic] [timeframe]"
 allowed-tools: Read, Write, Glob, Grep
 ---
@@ -12,17 +12,17 @@ or reuse anywhere.
 
 ## Steps
 
-1. **Resolve track and timeframe** from `$ARGUMENTS`:
+1. **Resolve track and timeframe** from the request.
    - Track: `company` (mirrors your employer's format) or `generic` (portable). If missing, ask.
    - Timeframe: e.g. `2026`, `last-quarter`, `2026-01..2026-06`, a half-year. If missing, ask.
 
 2. **Gather source material.**
-   - Glob entries in range under `entries/` (paths are `entries/YYYY/MM/YYYY-MM-DD.md`).
+   - Find entries in range under `entries/` (paths are `entries/YYYY/MM/YYYY-MM-DD.md`).
    - Read relevant files in `sources/` (past reviews, manager feedback) — they carry forward
      themes and recognition.
    - Scan frontmatter tags to spot patterns worth calling out.
 
-3. **Read the format doc for the chosen track:**
+3. **Read the format doc for the chosen track** relative to this skill directory.
    - company → `references/example-format.md`
    - generic → `references/generic-rubric.md`
 

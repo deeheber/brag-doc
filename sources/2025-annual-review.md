@@ -4,7 +4,7 @@
 Source: 1:1 notes with Sam Rivera (Engineering Manager). Self-review drafted early in the cycle;
 Sam's inline feedback added afterward and reviewed together in a 1:1. Kept here as seed material for
 `review-builder`. Answers follow the fictional Globex format in
-`.claude/skills/review-builder/references/example-format.md`.
+`.agents/skills/review-builder/references/example-format.md`.
 
 ## Headline
 Led the migration of the billing service onto the new events platform and cut its tail latency,
