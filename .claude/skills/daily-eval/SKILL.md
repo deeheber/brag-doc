@@ -13,8 +13,8 @@ queryable evidence for future promotion cases and reviews. Keep it fast and conv
 ## Steps
 
 1. **Resolve the date.** If `$ARGUMENTS` contains a `YYYY-MM-DD`, use it. Otherwise run
-   `date +%F` via the Bash tool for today. Also get the weekday (`date +%A`) and ISO week
-   number (`date +%V`) for the frontmatter.
+   `date +%F` via the Bash tool for today. Get the weekday and ISO week number of that same date
+   for the frontmatter: `date -j -f %F <date> '+%A %V'` (macOS) or `date -u -d <date> '+%A %V'` (Linux).
 
 2. **Find the entry file** at `entries/<YYYY>/<MM>/<YYYY-MM-DD>.md`.
    - If it **exists**, read it and **append** — never overwrite prior content. Logging several
@@ -33,9 +33,9 @@ queryable evidence for future promotion cases and reviews. Keep it fast and conv
 
 4. **Write it up.** Put concise bullets under the matching sections (Shipped / Impact /
    Recognition / Scope / Influence / Challenges). Add `tags` from what came up (e.g. `shipped`,
-   `cross-team`, `recognition`, `mentorship`, `blocked`, `infra`, `monitoring`). Fill Challenges
-   only when there was one; otherwise leave it empty. When appending to an existing entry, add
-   bullets under the right sections without duplicating or removing what's already there.
+   `cross-team`, `recognition`, `mentorship`, `blocked`, `infra`, `monitoring`). When appending
+   to an existing entry, add bullets under the right sections without duplicating or removing
+   what's already there.
 
 5. **Confirm** the file path written and show the user the entry.
 

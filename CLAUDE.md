@@ -19,8 +19,6 @@ Used to build promotion cases and annual-review material.
   overwriting, so the history of how the format evolved is preserved.
 
 ## Rules
-- **Git workflow.** Show me the diff before committing so I can eyeball the changes first; once
-  I've looked, you can commit. Ask before pushing.
 - **Entries are append-only.** Never overwrite an existing day's entry; add to it.
 - **Commit identity.** Use whatever git identity is configured locally. If you don't want a personal
   address in history, set a GitHub noreply email once:

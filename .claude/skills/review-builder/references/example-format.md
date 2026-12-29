@@ -2,8 +2,8 @@
 
 **This is a fictional, made-up format** — invented for the public template to show how to mirror a
 specific employer's review form. It does **not** reflect any real company's questions. Replace the
-whole thing with your own company's real prompts (see the README's "Adapting it to your employer's
-format" — if HR gives you a template, drop it in `sources/` and ask Claude to rewrite this file
+whole thing with your own company's real prompts (see step 3 under "How it works" in the README:
+if HR gives you a template, drop it in `sources/` and ask Claude to rewrite this file
 from it).
 
 The made-up company here, "Globex," runs a short self-review: a one-line headline, a self-rating on
@@ -39,8 +39,4 @@ What you got meaningfully better at, plus where you want to grow or take on more
 
 ## Synthesis notes
 Not part of the form — just a reminder when drafting:
-- Skim `sources/` for recurring themes and any manager feedback, and carry the strongest ones forward
-  so the review reads as one narrative rather than a list of disconnected wins.
-- Pull recognition and feedback in verbatim and attributed.
-- Quantify wherever the entries give numbers (latency, time saved, incidents avoided, people unblocked).
 - Map each item to the tier language above so the self-rating is clearly supported by the evidence.
