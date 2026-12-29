@@ -40,6 +40,8 @@ Drafts land in `reviews/` (gitignored). The Markdown is the deliverable — past
 Google Docs, Notion, or your HR tool. The draft is grounded in your entries — always read it over
 before submitting; it's advocacy material about you, and only as complete as what you've logged.
 
+If drafts come out wordier than you'd like, try Sonnet (`/model sonnet`).
+
 **3. Point the `company` track at your employer — once.** The `company` track mirrors your
 employer's real review form. This repo ships a **fictional example** at
 `.claude/skills/review-builder/references/example-format.md` — swap in your company's actual

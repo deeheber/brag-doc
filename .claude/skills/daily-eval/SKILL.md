@@ -13,8 +13,8 @@ queryable evidence for future promotion cases and reviews. Keep it fast and conv
 ## Steps
 
 1. **Resolve the date.** If `$ARGUMENTS` contains a `YYYY-MM-DD`, use it. Otherwise run
-   `date +%F` via the Bash tool for today. Also get the weekday (`date +%A`) and ISO week
-   number (`date +%V`) for the frontmatter.
+   `date +%F` via the Bash tool for today. Get the weekday and ISO week number of that same date
+   for the frontmatter: `date -j -f %F <date> '+%A %V'` (macOS) or `date -d <date> '+%A %V'` (Linux).
 
 2. **Find the entry file** at `entries/<YYYY>/<MM>/<YYYY-MM-DD>.md`.
    - If it **exists**, read it and **append** — never overwrite prior content. Logging several
