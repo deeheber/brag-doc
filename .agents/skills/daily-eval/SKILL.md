@@ -1,6 +1,6 @@
 ---
 name: daily-eval
-description: This skill should be used when the user wants to log a work journal or accomplishments entry for a day. Triggers include "let's log today", "log today's wins", "daily eval", "capture what I did", "journal my work", "add to my brag doc", or running /daily-eval. Captures shipped work, impact, recognition, scope/influence, and challenges into a dated markdown entry.
+description: This skill should be used when the user wants to log a work journal or accomplishments entry for a day. Triggers include "let's log today", "log today's wins", "daily eval", "capture what I did", "journal my work", "add to my brag doc". Captures shipped work, impact, recognition, scope/influence, and challenges into a dated markdown entry.
 argument-hint: "[YYYY-MM-DD]"
 allowed-tools: Read, Write, Edit, Bash
 ---
@@ -12,15 +12,15 @@ queryable evidence for future promotion cases and reviews. Keep it fast and conv
 
 ## Steps
 
-1. **Resolve the date.** If `$ARGUMENTS` contains a `YYYY-MM-DD`, use it. Otherwise run
-   `date +%F` via the Bash tool for today. Get the weekday and ISO week number of that same date
+1. **Resolve the date.** Use the date from the request if supplied (`YYYY-MM-DD`). Otherwise run
+   `date +%F` in the shell for today. Get the weekday and ISO week number of that same date
    for the frontmatter: `date -j -f %F <date> '+%A %V'` (macOS) or `date -u -d <date> '+%A %V'` (Linux).
 
 2. **Find the entry file** at `entries/<YYYY>/<MM>/<YYYY-MM-DD>.md`.
    - If it **exists**, read it and **append** — never overwrite prior content. Logging several
      times a day is expected.
    - If it does **not** exist, create it from `assets/template.md` (in this skill directory) and
-     fill the frontmatter.
+     fill the frontmatter. Keep all section headings, even when the user skips a question.
 
 3. **Ask the guided questions, one at a time.** Wait for each answer before asking the next.
    Any question can be skipped. Ask the four core questions every time; ask about a challenge
@@ -42,4 +42,4 @@ queryable evidence for future promotion cases and reviews. Keep it fast and conv
 ## Notes
 - Use the user's own words; tighten into bullets, don't inflate.
 - A filled reference is in `examples/example-entry.md`.
-- See the repo `CLAUDE.md` for commit and identity conventions.
+- See the repo `AGENTS.md` for commit and identity conventions.

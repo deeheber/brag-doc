@@ -4,8 +4,7 @@
 shipped. When review season arrives, generate a promotion case or self-review draft from what you
 already wrote, in your employer's format or a portable one.
 
-It's built as self-contained [Claude Code](https://claude.com/claude-code) skills that live in
-`.claude/skills/`, so the tooling travels with the journal. Inspired by
+The skills live in this repo, so they travel with your journal. Inspired by
 ["The Promotion Doc That Writes Itself"](https://dev.to/ohkpond/the-promotion-doc-that-writes-itself-2g1i).
 
 ## Why
@@ -13,36 +12,35 @@ By the time your review comes around, you've forgotten half of what you shipped,
 remember is hard to turn into a convincing case. Logging daily captures the evidence while it's fresh.
 
 ## Requirements
-- [Claude Code](https://claude.com/claude-code). It's the only dependency.
+You'll need [Codex](https://developers.openai.com/codex/) or [Claude Code](https://claude.com/claude-code).
+Other agents that support Agent Skills may work too, but they're untested here.
 
 ## How it works
 
-**1. Log your wins (daily, ~2 minutes).** In Claude Code, from this repo:
-```
-/daily-eval
-```
-or just say "let's log today's wins." It asks a few quick questions and appends to
-`entries/YYYY/MM/YYYY-MM-DD.md`. Entries are append-only, so log as many times a day as you like.
-Backfill a past day with `/daily-eval 2026-07-01`. See
-`.claude/skills/daily-eval/examples/example-entry.md` for what a day looks like.
+Open the repo in your agent and pick the command for what you'd like to do.
 
-**2. Build review material (when you need it).**
-```
-/review-builder company last-quarter   # your employer's format (see step 3)
-/review-builder generic last-quarter    # portable, works anywhere
-```
+| Task | Codex CLI | Claude Code |
+| --- | --- | --- |
+| Log today | `$daily-eval` | `/daily-eval` |
+| Backfill a day | `$daily-eval 2026-07-01` | `/daily-eval 2026-07-01` |
+| Use your employer's format | `$review-builder company last-quarter` | `/review-builder company last-quarter` |
+| Use the portable format | `$review-builder generic last-quarter` | `/review-builder generic last-quarter` |
+
+**1. Log your wins (daily, ~2 minutes).** You can also just say "let's log today's wins."
+Your agent asks a few quick questions and appends to `entries/YYYY/MM/YYYY-MM-DD.md`.
+You can log as many times a day as you like. Here's [an example entry](.agents/skills/daily-eval/examples/example-entry.md).
+
+**2. Build review material (when you need it).** Pick `generic` or set up `company` in step 3.
 Drafts go to `reviews/` (gitignored). Paste the Markdown straight into Google Docs, Notion, or your
 HR tool. Read the draft over before submitting. It's advocacy material about you, and only as
 complete as what you've logged.
 
-If drafts come out wordier than you'd like, try Sonnet (`/model sonnet`).
-
 **3. Point the `company` track at your employer (once).** The `company` track mirrors your
 employer's real review form. This repo ships a fictional example at
-`.claude/skills/review-builder/references/example-format.md`. Swap in your company's actual
+`.agents/skills/review-builder/references/example-format.md`. Swap in your company's actual
 questions. If HR gives you a template PDF, drop it in `sources/` (dated, e.g.
-`sources/2026_perf_review_template_questions.pdf`) and ask Claude: "update the company format from
-the template in `sources/`." Claude reads the PDF directly and rewrites the format doc to match. The
+`sources/2026_perf_review_template_questions.pdf`) and ask your agent to update the format
+from that file. If your agent can't read PDFs, paste the questions into the chat instead. The
 `generic` track is employer-agnostic and never needs this.
 
 > The past review in `sources/` is a fictional sample (a company called "Globex" and made-up
@@ -50,26 +48,48 @@ the template in `sources/`." Claude reads the PDF directly and rewrites the form
 
 ## Make it yours
 This is written for engineers, but it's plain Markdown, so change whatever doesn't fit your role.
-- **Daily questions and tags:** `.claude/skills/daily-eval/SKILL.md`
-- **Entry sections:** `.claude/skills/daily-eval/assets/template.md`, plus the section names in
+- **Daily questions and tags:** `.agents/skills/daily-eval/SKILL.md`
+- **Entry sections:** `.agents/skills/daily-eval/assets/template.md`, plus the section names in
   `daily-eval`'s `SKILL.md`
-- **Portable review dimensions:** `.claude/skills/review-builder/references/generic-rubric.md`
-- **Your company's review form:** `.claude/skills/review-builder/references/example-format.md`
+- **Portable review dimensions:** `.agents/skills/review-builder/references/generic-rubric.md`
+- **Your company's review form:** `.agents/skills/review-builder/references/example-format.md`
 
-## Keep the habit
-Set a Slack reminder:
+## Taking it further
+
+This is a manual starting point. You run the skills and review what they write. You don't
+need to set up a scheduled job or connect any work accounts.
+
+A weekday Slack reminder might be all you need.
+
 ```
 /remind me to log today's wins at 4pm every weekday
 ```
 
+If you'd like to automate more, here are a few ideas you could build on top of the skills.
+
+- Schedule a weekday draft and tag it `draft` until you've checked it and added context.
+- Pull in activity from GitHub, Jira, Slack, or your calendar to jog your memory.
+- Summarize the week and flag entries where you logged what shipped but left out the impact.
+- Generate a first pass at your self-review at the end of each quarter.
+
+Check your employer's policies before connecting work accounts or sharing internal information
+with an AI agent.
+
 ## Layout
 ```
-entries/    daily journal entries (source of truth; empty to start)
-sources/    raw inputs: past reviews, manager feedback (sample here is fictional)
-reviews/    generated drafts (gitignored)
-.claude/skills/daily-eval/       capture skill
-.claude/skills/review-builder/   synthesis skill
+entries/                         daily journal entries (empty to start)
+sources/                         past reviews and feedback (fictional sample included)
+reviews/                         generated drafts (gitignored)
+.agents/skills/daily-eval/       capture skill
+.agents/skills/review-builder/   synthesis skill
+.claude/skills/                  one symlink per skill for Claude Code
+AGENTS.md                        shared project instructions
+CLAUDE.md                        imports AGENTS.md
 ```
+
+Edit the skills in `.agents/skills/` and the project instructions in `AGENTS.md`.
+Both agents pick up those changes. Claude Code needs Git to check out the symlinks.
+On Windows, you may need to enable Developer Mode and clone with `git clone -c core.symlinks=true <repo-url>`.
 
 ## Privacy (read this before you use it for real)
 This repo is a public template, so everything in it is fictional. But once you start logging,
