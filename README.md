@@ -45,8 +45,8 @@ questions. If HR gives you a template PDF, drop it in `sources/` (dated, e.g.
 the template in `sources/`." Claude reads the PDF directly and rewrites the format doc to match. The
 `generic` track is employer-agnostic and never needs this.
 
-> The `entries/` and `sources/` shipped here are fictional sample data (a company called "Globex"
-> and made-up people) so you can see the workflow end to end. Delete them and start your own.
+> The past review in `sources/` is a fictional sample (a company called "Globex" and made-up
+> people). `entries/` starts empty. Delete the sample before you add your own material.
 
 ## Keep the habit
 Set a Slack reminder:
@@ -67,8 +67,9 @@ reviews/    generated drafts (gitignored)
 This repo is a public template, so everything in it is fictional. But once you start logging,
 your `entries/` and `sources/` will hold **real names, manager feedback, and candid notes**. Treat
 that as private:
-- Do your real journaling in a private repo (fork this, or clone and re-point the remote to a
-  private one). Don't push real entries to a public repo.
+- Do your real journaling in a private repo. Clone this one, create an empty private repo, and point
+  `origin` at it with `git remote set-url origin <your-private-repo-url>`. Don't fork it, because
+  GitHub forks of public repos can't be made private.
 - Or, if you must keep your working copy public, uncomment the `entries/` and `sources/` lines in
   `.gitignore` so they never get committed. You lose version history of the journal, so a private
   repo is the better option.
